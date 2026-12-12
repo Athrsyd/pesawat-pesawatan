@@ -3,102 +3,124 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Space Cleaner</title>
+    <title>Space Junk Cleaner</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- <main id="lobby">
-      <div class="title-lobby">
-        <h1>Space Junk</h1>
-        <p>Collect space object while avoiding enemy space ship</p>
-      </div>
+    <!-- 2 kontainer untuk lobby dan gameplay -->
+    <main id="lobby" class="active">
+      <header aria-role="Game Title">
+        <h1>Space Junk Cleaner</h1>
+        <p>Collect space objects while avoiding enemy space ship</p>
+      </header>
 
-      <div class="mid">
-        <div class="preview">
-          <div class="preview-content">
-            <img src="/spaceship/SHIPS vector/ships-03.svg" alt="" />
-            <p>Enemy</p>
+      <div class="contents" aria-label="lobby contents">
+        <div class="chooseSkin" aria-label="Choose your skin">
+          <div class="skin">
+            <img src="./spaceship/SHIPS vector/ships-01.svg" alt="ships-01" />
+            <h1>Enemy</h1>
+            <button id="changeEnemySkin">Ganti</button>
           </div>
-          <div class="preview-content">
-            <img src="/spaceship/SHIPS vector/ships-08.svg" alt="" />
-            <p>Player</p>
+
+          <div class="skin">
+            <img src="./spaceship/SHIPS vector/ships-02.svg" alt="ships-02" />
+            <h1>Player</h1>
+            <button id="changePlayerSkin">Ganti</button>
           </div>
-          <div class="preview-content">
-            <img src="/spaceobject/OBJECTS vector/objects-03.svg" alt="" />
-            <p>
+
+          <div class="skin">
+            <img
+              src="./spaceobject/OBJECTS vector/objects-01.svg"
+              alt="objects-01"
+            />
+            <h1>
               Big Object <br />
               20
-            </p>
+            </h1>
+            <button id="changeBigObjSkin">Ganti</button>
           </div>
-          <div class="preview-content">
+
+          <div class="skin">
             <img
-              id="smallObj"
-              src="/spaceobject/OBJECTS vector/objects-04.svg"
-              alt=""
+              src="./spaceobject/OBJECTS vector/objects-02.svg"
+              alt="ships-02"
             />
-            <p>
+            <h1>
               Small Object <br />
               5
-            </p>
+            </h1>
+            <button id="changeSmallObjSkin">Ganti</button>
           </div>
         </div>
-        <div class="instruction">
-          <h1>Instruksi :</h1>
+        <div class="instruction" aria-label="instruction of the game">
+          <h1>Instruction :</h1>
           <ul>
-            <li>Kumpulkan semua benda angkasa</li>
-            <li>Hindari pesawat musuh!</li>
-            <li>Benda kecil = 5 poin, besar 20 poin</li>
-            <li>Gunakan WASD atau Arrow Key untuk menggerakkan roketmu</li>
-            <li>Tekan P untuk Pause/lanjut</li>
+            <li>Enter your name and set the game duration (in seconds).</li>
+            <li>(Optional) Set the number of space objects to collect.</li>
+            <li>Click Play to start the game.</li>
+            <li>Use arrow keys or WASD to move the Phyton around the board.</li>
+            <li>Pause/Resume: Press `P` or click Pause button</li>
+            <li>
+              Collect all space objects (small = 5 points, large = 20 points).
+            </li>
+            <li>Avoid the enemy spaceship chasing you.</li>
           </ul>
         </div>
       </div>
 
-      <div class="bottom">
-        <form class="inputs">
-          <div class="input-data">
-            <input required type="text" id="playerName" />
-            <p>Player Name</p>
-          </div>
-
-          <div class="input-data">
-            <input required type="number" id="gameTimer" />
-            <p>Timer</p>
-          </div>
-
-          <div class="input-data">
-            <input required type="number" id="amountObj" />
-            <p>Space Object Amount</p>
-          </div>
-        </form>
-        <div class="submit-input">
-          <button id="start" type="submit">Play</button>
+      <div class="inputsData">
+        <div class="inputs">
+          <span>
+            <input
+              type="text"
+              name="playerName"
+              id="name"
+              aria-label="Input player name"
+            />
+            <label for="name">Player Name</label>
+          </span>
+          <span>
+            <input
+              type="number"
+              name="timer"
+              id="time"
+              aria-label="Input timer game"
+            />
+            <label for="time">Timer</label>
+          </span>
+          <span>
+            <input
+              type="number"
+              name="objAmount"
+              id="objAmountInputs"
+              aria-label="Input Space Object Amount"
+            />
+            <label for="objAmountInputs">Space Object Amount</label>
+          </span>
         </div>
-      </div>
-    </main> -->
-
-    <main id="gameView">
-      <div class="container">
-        <div class="information">
-          <p id="nameDisplay">Nama : orang</p>
-          <p id="scoreDisplay">Score : 100</p>
-          <p id="timerDisplay">time : 99</p>
-        </div>
-        <div id="notif" class="notif">
-          <p>tertangkap Musuh! Kamu kalah <br />Skor Akhir : 99</p>
-        </div>
-        <canvas id="gameBoard" width="550" height="350"> 
-          <!-- <img src="/spaceobject/OBJECTS vector/objects-03.svg" id="bigObj" alt="">
-          <img src="/spaceobject/OBJECTS vector/objects-04.svg" id="smallObj" alt=""> -->
-        </canvas>
-        <div class="buttons">
-          <button id="pauseBtn">Pause</button>
-          <button id="restartBtn">Main Lagi</button>
-          <button id="exitBtn">Keluar</button>
-        </div>
+        <button id="startGameBtn" disabled>PLAY</button>
       </div>
     </main>
 
-    <script src="/script.js"></script>
+    <main id="gameplay" class="hidden">
+      <header>
+        <ul>
+          <li>Nama : Alex</li>
+          <li>Skor : 25</li>
+          <li>Waktu : 987</li>
+        </ul>
+      </header>
+
+      <canvas id="gameCanvas"></canvas>
+      <div class="buttonsGame">
+        <button aria-label="Pause Game">Pause</button>
+        <button aria-label="Restart Game">Main Lagi</button>
+        <button aria-label="Left Game">Keluar</button>
+      </div>
+
+      <div class="modal"></div>
+    </main>
+
+    <script src="./script.js"></script>
   </body>
 </html>
