@@ -17,19 +17,28 @@
       <div class="contents" aria-label="lobby contents">
         <div class="chooseSkin" aria-label="Choose your skin">
           <div class="skin">
-            <img src="./spaceship/SHIPS vector/ships-01.svg" alt="ships-01" />
+            <img
+              id="enemySelect"
+              src="./spaceship/SHIPS vector/ships-01.svg"
+              alt="ships-01"
+            />
             <h1>Enemy</h1>
             <button id="changeEnemySkin">Ganti</button>
           </div>
 
           <div class="skin">
-            <img src="./spaceship/SHIPS vector/ships-02.svg" alt="ships-02" />
+            <img
+              id="playerSelect"
+              src="./spaceship/SHIPS vector/ships-02.svg"
+              alt="ships-02"
+            />
             <h1>Player</h1>
             <button id="changePlayerSkin">Ganti</button>
           </div>
 
           <div class="skin">
             <img
+              id="BigObjSelect"
               src="./spaceobject/OBJECTS vector/objects-01.svg"
               alt="objects-01"
             />
@@ -42,6 +51,7 @@
 
           <div class="skin">
             <img
+              id="smallObjSelect"
               src="./spaceobject/OBJECTS vector/objects-02.svg"
               alt="ships-02"
             />
@@ -94,31 +104,43 @@
               name="objAmount"
               id="objAmountInputs"
               aria-label="Input Space Object Amount"
+              value="20"
             />
             <label for="objAmountInputs">Space Object Amount</label>
           </span>
         </div>
-        <button id="startGameBtn" disabled>PLAY</button>
+        <span>
+          <p id="validateMsg"></p>
+          <button id="startGameBtn" disabled>PLAY</button>
+        </span>
       </div>
     </main>
 
     <main id="gameplay" class="hidden">
       <header>
         <ul>
-          <li>Nama : Alex</li>
-          <li>Skor : 25</li>
-          <li>Waktu : 987</li>
+          <li id="infoName">Nama : Alex</li>
+          <li id="infoScore">Skor : 25</li>
+          <li id="infoTime">Waktu : 987</li>
         </ul>
       </header>
 
       <canvas id="gameCanvas"></canvas>
       <div class="buttonsGame">
-        <button aria-label="Pause Game">Pause</button>
-        <button aria-label="Restart Game">Main Lagi</button>
-        <button aria-label="Left Game">Keluar</button>
+        <button id="pauseBtn" aria-label="Pause Game">Pause</button>
+        <button id="restartBtn" aria-label="Restart Game">Main Lagi</button>
+        <button id="leftBtn" aria-label="Left Game">Keluar</button>
       </div>
 
-      <div class="modal"></div>
+      <div id="modal" class="modal hidden">
+        <h1 id="modalTitle">hai</h1>
+        <p id="modalDesc">Lorem ipsum dolor sit amet.</p>
+        <div class="buttonsModal">
+          <button aria-label="Continue Game" id="continueBtn">Lanjut</button>
+          <button aria-label="Left Game" id="leftModalBtn">Keluar</button>
+          <button  aria-label="Restart Game" id="restartModalBtn">Main Lagi</button>
+        </div>
+      </div>
     </main>
 
     <script src="./script.js"></script>
